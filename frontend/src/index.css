@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+/* ─── Design tokens (mesma paleta das dashboards) ─────────────────────────── */
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+
+  --color-ink: #0d1117;
+  --color-panel: #161b22;
+  --color-panel-2: #1e2733;
+  --color-line: #2d3a4a;
+  --color-mint: #00d4a8;
+  --color-violet: #a78bfa;
+  --color-amber: #f5a623;
+  --color-danger: #ff7b72;
+  --color-muted: #9aa8b8;
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 11s ease-in-out infinite reverse;
+  --animate-drift: drift 18s ease-in-out infinite alternate;
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-bob: bob 1.8s ease-in-out infinite;
+  --animate-wheel: wheel 1.8s ease-in-out infinite;
+  --animate-gradient: gradient 8s ease infinite;
+  --animate-pop: pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-shake: shake 0.4s ease both;
+  --animate-slide-in: slide-in 0.25s ease-out both;
+  --animate-fade-in: fade-in 0.2s ease-out both;
+  --animate-ring: ring 2.4s ease-out infinite;
+
+  @keyframes float { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-18px) rotate(4deg); } }
+  @keyframes drift { 0% { transform: translate3d(-4%, -2%, 0) scale(1); } 100% { transform: translate3d(6%, 5%, 0) scale(1.15); } }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+  @keyframes wheel { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
+  @keyframes gradient { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+  @keyframes pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+  @keyframes slide-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(0,212,168,.45); } 70%,100% { box-shadow: 0 0 0 14px rgba(0,212,168,0); } }
+}
+
+/* ─── Base ────────────────────────────────────────────────────────────────── */
+html { scroll-behavior: smooth; background: #0d1117; color-scheme: dark; }
+body { margin: 0; background: #0d1117; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+/* Snap suave apenas na apresentação (classe aplicada pela página) */
+html.snap-page { scroll-snap-type: y proximity; }
+.snap-section { scroll-snap-align: start; }
+
+/* WCAG 2.4.7 — foco sempre visível (vence `outline-none` dos componentes) */
+:focus-visible { outline: 3px solid #00d4a8; outline-offset: 2px; border-radius: 6px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offset: 1px; }
+
+/* WCAG 2.4.1 — link "pular para o conteúdo" */
+.skip-link {
+  position: fixed; left: 12px; top: -60px; z-index: 200;
+  background: #00d4a8; color: #0d1117; font-weight: 700; padding: 10px 16px; border-radius: 10px;
+  transition: top .15s ease;
+}
+.skip-link:focus { top: 12px; }
+
+/* Scroll-reveal (ativado por useInView) */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Texto em gradiente animado */
+.text-gradient { background: linear-gradient(100deg,#00d4a8,#a78bfa,#f5a623,#00d4a8); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: gradient 8s ease infinite; }
+
+/* Grão/grade sutil de fundo */
+.bg-grid { background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%); }
+
+/* WCAG 2.3.3 — respeita "reduzir movimento" */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* Botão "Pausar animações" da apresentação */
+.motion-paused *, .motion-paused *::before, .motion-paused *::after { animation-play-state: paused !important; }
