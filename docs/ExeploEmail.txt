@@ -1,0 +1,39 @@
+Olá, Professor(a)!
+
+Você recebeu uma nova solicitação de agendamento para utilização do
+Ginásio Escolar.
+
+------------------------------------------------------------
+DETALHES DA SOLICITAÇÃO
+------------------------------------------------------------
+
+Aluno:      João Pedro da Silva
+Turma:      2º ano - Informática
+Data:       12/12/2026
+Horário:    12:30 às 13:30
+Finalidade: Atividade esportiva
+
+------------------------------------------------------------
+
+A solicitação está aguardando sua aprovação.
+
+Ao aprovar o agendamento, você se tornará o professor responsável pelo
+horário reservado e assumirá a responsabilidade pelo acompanhamento e pela
+supervisão da utilização do espaço durante o período aprovado.
+
+------------------------------------------------------------
+RESPONDA À SOLICITAÇÃO
+------------------------------------------------------------
+
+[ACESSAR SOLICITAÇÃO E APROVAR AGENDAMENTO]
+
+Caso não possa assumir a responsabilidade pelo horário, você poderá
+recusar a solicitação diretamente pela plataforma.
+
+Atenciosamente,
+
+Sistema de Agendamento do Ginásio Escolar
+
+------------------------------------------------------------
+Esta é uma mensagem automática.
+Por favor, não responda diretamente a este e-mail.
